@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { published, fileUrl, type Content } from "@/lib/content";
 import { ProductGallery } from "@/components/product-gallery";
+import { PieceInquiry } from "@/components/piece-inquiry";
 import styles from "@/components/collection-designs.module.css";
 export async function CollectionPage({
   collection: c,
@@ -23,14 +24,18 @@ export async function CollectionPage({
         {products.map((p) => (
           <article className={styles.card} key={p.id}>
             <ProductGallery
+              large
               name={p.name}
               images={[p.image, ...(p.gallery || [])]
                 .filter(Boolean)
                 .map((filename) => fileUrl(p.collectionId, p.id, filename))
                 .filter((url): url is string => Boolean(url))}
             />
-            <h2>{p.name}</h2>
-            <p>{p.description}</p>
+            <div className={styles.details}>
+              <h2>{p.name}</h2>
+              <p>{p.description}</p>
+              <PieceInquiry name={p.name} id={p.id} />
+            </div>
           </article>
         ))}
       </div>

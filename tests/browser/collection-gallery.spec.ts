@@ -110,6 +110,38 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
     await expect(
       page.locator('article.news-detail a[href^="/tienda"]'),
     ).toHaveCount(0);
+    const openPhoto = page.getByRole("button", {
+      name: "Ampliar foto de Diseño con galería",
+      exact: true,
+    });
+    const inquiry = page.getByRole("link", {
+      name: "Consultar por Diseño con galería por WhatsApp (abre otra pestaña)",
+    });
+    const inquiryUrl = new URL((await inquiry.getAttribute("href"))!);
+    expect(inquiryUrl.origin).toBe("https://wa.me");
+    expect(inquiryUrl.searchParams.get("text")).toContain("Diseño con galería");
+    expect(inquiryUrl.searchParams.get("text")).toContain(
+      `http://localhost:3217/disenos/${ids[0]}`,
+    );
+    expect(await inquiry.getAttribute("target")).toBe("_blank");
+    expect((await openPhoto.boundingBox())!.width).toBeGreaterThan(500);
+    await openPhoto.click();
+    const viewer = page.getByRole("dialog", {
+      name: "Fotos ampliadas de Diseño con galería",
+    });
+    await expect(viewer).toBeVisible();
+    await viewer.getByRole("button", { name: "Acercar", exact: true }).click();
+    await expect(
+      viewer.getByRole("button", { name: "Reducir", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("ArrowRight");
+    await expect(viewer.getByRole("img")).toHaveAttribute(
+      "alt",
+      "Diseño con galería, imagen ampliada 1",
+    );
+    await page.keyboard.press("Escape");
+    await expect(viewer).not.toBeVisible();
+    await expect(openPhoto).toBeFocused();
     await page.goto("/admin/designs");
     await row.getByRole("button", { name: "Editar", exact: true }).click();
     await page
@@ -155,6 +187,10 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await openPhoto.click();
+    await expect(viewer).toBeVisible();
+    await viewer.getByRole("button", { name: "Cerrar" }).click();
+    await expect(viewer).not.toBeVisible();
     await page.screenshot({
       path: "test-results/coleccion-galeria-movil.png",
       fullPage: true,

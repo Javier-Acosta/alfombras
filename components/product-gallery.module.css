@@ -2,6 +2,94 @@
   min-width: 0;
   width: 100%;
 }
+.open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.open:focus-visible {
+  outline: 3px solid var(--accent, #a96738);
+  outline-offset: 4px;
+}
+.hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  background: #fffef5;
+  color: #302019;
+  font-size: 13px;
+}
+.large .main {
+  height: clamp(480px, 48vw, 700px);
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  box-sizing: border-box;
+  background: #191715;
+  color: white;
+}
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.viewer::backdrop {
+  background: #191715;
+}
+.toolbar,
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.toolbar span {
+  margin-right: auto;
+}
+.navigation {
+  justify-content: center;
+}
+.viewer button {
+  border: 1px solid #ffffff80;
+  background: transparent;
+  color: white;
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+}
+.viewer button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.zoomed img {
+  width: 200%;
+  height: auto;
+  max-width: none;
+}
 .main {
   display: block;
   width: 100%;
@@ -35,6 +123,9 @@
   object-fit: cover;
 }
 @media (max-width: 600px) {
+  .large .main {
+    height: clamp(360px, 115vw, 560px);
+  }
   .main {
     height: 290px;
   }

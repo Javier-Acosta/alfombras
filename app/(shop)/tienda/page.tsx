@@ -2,6 +2,7 @@ import Link from "next/link";
 import { published, fileUrl, type Product, type Content } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 import { validWhatsapp } from "@/lib/settings-values";
+import { pieceInquiryUrl } from "@/lib/piece-inquiry";
 import { ShopHeader } from "@/components/shop-header";
 import { ProductCatalog } from "@/components/product-catalog";
 import styles from "../shop.module.css";
@@ -47,6 +48,12 @@ export default async function Page({
         </nav>
         {products ? (
           <ProductCatalog
+            inquiryUrls={Object.fromEntries(
+              products.map((p) => [
+                p.id,
+                pieceInquiryUrl(s.whatsapp, p.name, `/tienda?alfombra=${p.id}`),
+              ]),
+            )}
             products={products.map((p) => ({
               ...p,
               imageUrl: fileUrl(p.collectionId, p.id, p.image),

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { publicOne, fileUrl } from "@/lib/content";
 import { collectionPath } from "@/lib/collection-path";
 import { ProductGallery } from "@/components/product-gallery";
+import { PieceInquiry } from "@/components/piece-inquiry";
 export default async function Page({
   params,
 }: {
@@ -29,6 +30,7 @@ export default async function Page({
           .filter((url): url is string => Boolean(url))}
       />
       <p className="news-body">{design.description}</p>
+      <PieceInquiry name={design.name} id={design.id} />
     </article>
   );
 }

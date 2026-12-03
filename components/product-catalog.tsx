@@ -17,12 +17,14 @@ export function ProductCatalog({
   selectedProduct,
   canOrder,
   serviceConfigured,
+  inquiryUrls = {},
 }: {
   products: Product[];
   selectedCollection: string;
   selectedProduct?: string;
   canOrder: boolean;
   serviceConfigured: boolean;
+  inquiryUrls?: Record<string, string | undefined>;
 }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -342,6 +344,18 @@ export function ProductCatalog({
               <p className={styles.description}>{selected.description}</p>
               {selected.measurements && <p>Medidas: {selected.measurements}</p>}
               {selected.materials && <p>Materiales: {selected.materials}</p>}
+              {inquiryUrls[selected.id] && (
+                <p>
+                  <a
+                    href={inquiryUrls[selected.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Consultar por ${selected.name} por WhatsApp (abre otra pestaña)`}
+                  >
+                    Consultar por esta pieza ↗
+                  </a>
+                </p>
+              )}
               <div className={styles.buyRow}>
                 <span className={styles.price}>
                   {formatMoney(unit(selected))}

@@ -21,7 +21,7 @@ El superusuario se utiliza solo en servidor para los pedidos privados. El person
 - **Guardar borrador** guarda sin exponer el registro al público.
 - **Vista previa** muestra título, imagen y texto; el contenido enriquecido se valida en servidor.
 - **Publicar en el sitio** y **Guardar y publicar** habilitan la consulta pública.
-- Desmarcar **Publicar en el sitio** permite despublicar. La prioridad más alta aparece primero; los empates se resuelven por fecha de creación. La portada presenta hasta seis noticias y nueve colecciones.
+- Desmarcar **Publicar en el sitio** permite despublicar sin borrar el registro. Las noticias se ordenan por fecha de publicación, de más recientes a más antiguas; los empates se resuelven por fecha de creación. Para los demás contenidos, la prioridad más alta aparece primero. La portada presenta hasta seis noticias y nueve colecciones.
 - **Duplicar** copia imagen y contenido como borrador. La fábrica y Proceso artesanal tienen una única página por sección y no se duplican.
 - Imágenes PNG/JPEG/WebP de hasta 5 MB; el banner admite hasta 10 MB. El tamaño y contenido real del archivo se validan; un archivo rechazado no reemplaza al anterior.
 - Los textos enriquecidos admiten párrafos, énfasis, títulos, listas y enlaces HTTPS. No se admiten scripts, iframes, formularios ni atributos ejecutables.

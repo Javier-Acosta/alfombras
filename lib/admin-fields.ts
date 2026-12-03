@@ -162,6 +162,7 @@ export function isCollection(name: string) {
   return Object.hasOwn(definitions, name);
 }
 export function contentSort(name: string) {
+  if (name === "news") return "-published_on,-created,-id";
   return name === "banners"
     ? "-priority,-updated,-created"
     : "-priority,-created,-id";
