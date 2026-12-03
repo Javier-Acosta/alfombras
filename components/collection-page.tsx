@@ -2,6 +2,7 @@ import Link from "next/link";
 import { published, fileUrl, type Content } from "@/lib/content";
 import { ProductGallery } from "@/components/product-gallery";
 import { PieceInquiry } from "@/components/piece-inquiry";
+import { FabricationVideo } from "@/components/fabrication-video";
 import styles from "@/components/collection-designs.module.css";
 export async function CollectionPage({
   collection: c,
@@ -34,6 +35,7 @@ export async function CollectionPage({
             <div className={styles.details}>
               <h2>{p.name}</h2>
               <p>{p.description}</p>
+              <FabricationVideo url={p.video_url} name={p.name} />
               <PieceInquiry name={p.name} id={p.id} />
             </div>
           </article>

@@ -2,6 +2,7 @@ import { definitions } from "./admin-fields";
 import { validCollectionSlug } from "./collection-path";
 import { sanitizeRichText } from "./rich-text";
 import { defaultSettings, safeWebUrl, validWhatsapp } from "./settings-values";
+import { youtubeVideoUrl } from "./youtube";
 
 export async function validateImage(file: File, limit = 5242880) {
   if (file.size > limit)
@@ -93,6 +94,15 @@ export async function editableForm(collection: string, source: FormData) {
       throw new Error("Sección inválida.");
     if (field.name === "collection" && value && !/^[a-z0-9]{15}$/.test(value))
       throw new Error("Colección inválida.");
+    if (field.name === "video_url") {
+      const video = value.trim() ? youtubeVideoUrl(value) : "";
+      if (video === undefined)
+        throw new Error(
+          "Ingresá un enlace HTTPS válido a un video de YouTube.",
+        );
+      out.set(field.name, video);
+      continue;
+    }
     if (
       field.type === "url" &&
       (!safeWebUrl(value) ||

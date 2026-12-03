@@ -14,6 +14,7 @@ export type Content = RecordModel & {
   url: string;
   key: string;
   slug?: string;
+  video_url?: string;
 };
 export type Product = Content & {
   priceMinor: number;

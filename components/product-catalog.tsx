@@ -1,5 +1,6 @@
 "use client";
 import { ProductGallery } from "./product-gallery";
+import { FabricationVideo } from "./fabrication-video";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Product } from "@/lib/content";
 import { formatMoney } from "@/lib/money";
@@ -344,6 +345,7 @@ export function ProductCatalog({
               <p className={styles.description}>{selected.description}</p>
               {selected.measurements && <p>Medidas: {selected.measurements}</p>}
               {selected.materials && <p>Materiales: {selected.materials}</p>}
+              <FabricationVideo url={selected.video_url} name={selected.name} />
               {inquiryUrls[selected.id] && (
                 <p>
                   <a

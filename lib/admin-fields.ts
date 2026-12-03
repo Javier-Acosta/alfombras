@@ -93,6 +93,11 @@ export const definitions: Record<string, Field[]> = {
     },
   ],
   designs: [
+    {
+      name: "video_url",
+      label: "Video de fabricación (YouTube, opcional)",
+      type: "url",
+    },
     { name: "name", label: "Nombre", type: "text", required: true },
     {
       name: "description",
@@ -119,6 +124,11 @@ export const definitions: Record<string, Field[]> = {
     },
   ],
   products: [
+    {
+      name: "video_url",
+      label: "Video de fabricación (YouTube, opcional)",
+      type: "url",
+    },
     {
       name: "gallery",
       label: "Galería (hasta 10 imágenes adicionales, 5 MB cada una)",

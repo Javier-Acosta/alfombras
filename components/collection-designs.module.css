@@ -44,6 +44,21 @@
   outline: 3px solid var(--accent, #a96738);
   outline-offset: 4px;
 }
+.video.video {
+  display: block;
+  width: fit-content;
+  padding: 12px 18px;
+  margin: 0 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--ink, #302019);
+  font-weight: 600;
+  text-decoration: none;
+}
+.video:focus-visible {
+  outline: 3px solid var(--accent, #a96738);
+  outline-offset: 4px;
+}
 @media (max-width: 800px) {
   .card {
     grid-template-columns: 1fr;

@@ -65,6 +65,9 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
       .filter({ hasText: "Diseño con galería" });
     await row.getByRole("button", { name: "Editar", exact: true }).click();
     await expect(page.getByLabel(/Precio/)).toHaveCount(0);
+    await page
+      .getByLabel("Video de fabricación (YouTube, opcional)")
+      .fill("https://youtu.be/zsnuCkecK0Y?si=prueba");
     await page.locator('input[type="file"][multiple]').setInputFiles([
       { name: "vista1.png", mimeType: "image/png", buffer: photo },
       { name: "vista2.png", mimeType: "image/png", buffer: photo },
@@ -114,6 +117,23 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
       name: "Ampliar foto de Diseño con galería",
       exact: true,
     });
+    const video = page.getByRole("link", {
+      name: "Ver cómo se fabrica Diseño con galería en YouTube (abre otra pestaña)",
+    });
+    await expect(video).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=zsnuCkecK0Y",
+    );
+    await expect(video).toHaveAttribute("target", "_blank");
+    await page.goto(`/disenos/${ids[0]}`);
+    await expect(video).toBeVisible();
+    await page.goto("/coleccion-galeria-prueba");
+    await page
+      .getByRole("button", {
+        name: "Ver imagen 3 de Diseño con galería",
+        exact: true,
+      })
+      .click();
     const inquiry = page.getByRole("link", {
       name: "Consultar por Diseño con galería por WhatsApp (abre otra pestaña)",
     });
@@ -144,6 +164,18 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
     await expect(openPhoto).toBeFocused();
     await page.goto("/admin/designs");
     await row.getByRole("button", { name: "Editar", exact: true }).click();
+    const rejectedVideo = await page.request.patch(
+      `/api/admin/designs/${ids[0]}`,
+      {
+        headers: { origin: "http://localhost:3217" },
+        multipart: { video_url: "https://example.com/video" },
+      },
+    );
+    expect(rejectedVideo.status()).toBe(400);
+    expect((await pb.collection("designs").getOne(ids[0])).video_url).toBe(
+      "https://www.youtube.com/watch?v=zsnuCkecK0Y",
+    );
+    await page.getByLabel("Video de fabricación (YouTube, opcional)").fill("");
     await page
       .getByRole("button", { name: "Quitar foto", exact: true })
       .first()
@@ -182,6 +214,7 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
     if (copy) ids.push(copy.id);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/colecciones/${collection.id}`);
+    await expect(video).toHaveCount(0);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

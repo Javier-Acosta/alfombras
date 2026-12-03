@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write app components lib scripts tests docs next.config.ts playwright.config.ts",
-    "test:unit": "node --experimental-strip-types --test tests/order-core.test.ts",
+    "test:unit": "node --experimental-strip-types --test tests/order-core.test.ts tests/youtube.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

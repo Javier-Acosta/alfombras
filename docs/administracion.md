@@ -28,6 +28,10 @@ El superusuario se utiliza solo en servidor para los pedidos privados. El person
 
 ## Alfombras y colecciones
 
+En **Diseños** y **Tienda**, el campo opcional **Video de fabricación (YouTube, opcional)** permite pegar un enlace de video de YouTube. El sitio muestra **▶ Ver cómo se fabrica** debajo de la descripción y antes de la consulta por WhatsApp; abre YouTube en otra pestaña. Dejarlo vacío oculta el botón. Se aceptan enlaces de videos completos, cortos y Shorts; no se admiten enlaces de otros sitios.
+
+Para instancias existentes, ejecutar `node --env-file=.env.local scripts/setup-fabrication-video.mjs URL_DE_POCKETBASE` antes de publicar el código. Agrega el campo opcional `video_url` a Diseños y Tienda sin modificar los registros existentes. Las instalaciones nuevas lo incorporan con la migración correspondiente.
+
 ### Mosaico del Home
 
 En **Mosaico → + Nuevo** se carga una foto propia (PNG, JPEG o WebP, hasta 5 MB) y se pega el **Enlace del diseño o colección**. Acepta enlaces completos del sitio publicado o de la vista local, y direcciones cortas como /alfombras o /lados-de-cama. Los enlaces antiguos por identificador de colección se convierten a su dirección actual. El destino debe estar publicado. El mosaico es independiente de Tienda y admite hasta nueve fotos publicadas. No se muestran títulos ni descripciones sobre las fotos. El título general de la sección sigue siendo configurable.

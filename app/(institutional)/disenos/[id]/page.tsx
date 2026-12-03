@@ -4,6 +4,7 @@ import { publicOne, fileUrl } from "@/lib/content";
 import { collectionPath } from "@/lib/collection-path";
 import { ProductGallery } from "@/components/product-gallery";
 import { PieceInquiry } from "@/components/piece-inquiry";
+import { FabricationVideo } from "@/components/fabrication-video";
 export default async function Page({
   params,
 }: {
@@ -30,6 +31,7 @@ export default async function Page({
           .filter((url): url is string => Boolean(url))}
       />
       <p className="news-body">{design.description}</p>
+      <FabricationVideo url={design.video_url} name={design.name} />
       <PieceInquiry name={design.name} id={design.id} />
     </article>
   );
