@@ -89,7 +89,7 @@ export function ProductCatalog({
     setError("");
   }
   function add(p: Product) {
-    if (p.sold || !p.published) return;
+    if (p.sold || !p.published || p.price_on_request) return;
     const existing = cart.find((l) => l.id === p.id);
     if (existing && existing.quantity >= 99) {
       setError("El máximo por alfombra es de 99 unidades.");
@@ -113,10 +113,16 @@ export function ProductCatalog({
   }));
   const unit = (p: Product) => prices[p.id] ?? p.priceMinor;
   const total = lines.reduce(
-    (n, l) => n + (l.product ? unit(l.product) * l.quantity : 0),
+    (n, l) =>
+      n +
+      (l.product && !l.product.price_on_request
+        ? unit(l.product) * l.quantity
+        : 0),
     0,
   );
-  const unavailable = lines.some((l) => !l.product || l.product.sold);
+  const unavailable = lines.some(
+    (l) => !l.product || l.product.sold || l.product.price_on_request,
+  );
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -188,14 +194,36 @@ export function ProductCatalog({
                 </button>
                 <p className={styles.description}>{p.description}</p>
                 <div className={styles.buyRow}>
-                  <span className={styles.price}>{formatMoney(unit(p))}</span>
-                  <button
-                    className={styles.button}
-                    disabled={p.sold || busy || !loaded}
-                    onClick={() => add(p)}
-                  >
-                    {p.sold ? "Vendido" : "Agregar"}
-                  </button>
+                  <span className={styles.price}>
+                    {p.price_on_request
+                      ? "Precio a consultar"
+                      : formatMoney(unit(p))}
+                  </span>
+                  {p.price_on_request && !p.sold ? (
+                    inquiryUrls[p.id] ? (
+                      <a
+                        className={styles.button}
+                        href={inquiryUrls[p.id]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Consultar precio de ${p.name} por WhatsApp (abre otra pestaña)`}
+                      >
+                        Consultar precio ↗
+                      </a>
+                    ) : (
+                      <span className={styles.muted}>
+                        Consultas no disponibles
+                      </span>
+                    )
+                  ) : (
+                    <button
+                      className={styles.button}
+                      disabled={p.sold || busy || !loaded}
+                      onClick={() => add(p)}
+                    >
+                      {p.sold ? "Vendido" : "Agregar"}
+                    </button>
+                  )}
                 </div>
               </div>
             </article>
@@ -215,9 +243,11 @@ export function ProductCatalog({
                     <div>
                       <h3>{l.product?.name || "Producto no disponible"}</h3>
                       <p className={styles.muted}>
-                        {l.product
-                          ? `${formatMoney(unit(l.product))} c/u${l.product.sold ? " · Vendido" : ""}`
-                          : "Quitá este producto para continuar."}
+                        {l.product?.price_on_request
+                          ? "Precio a consultar · Quitá esta pieza y consultanos por WhatsApp."
+                          : l.product
+                            ? `${formatMoney(unit(l.product))} c/u${l.product.sold ? " · Vendido" : ""}`
+                            : "Quitá este producto para continuar."}
                       </p>
                     </div>
                     <button
@@ -252,7 +282,7 @@ export function ProductCatalog({
                         }}
                       />
                     </label>
-                    {l.product && (
+                    {l.product && !l.product.price_on_request && (
                       <strong>
                         {formatMoney(unit(l.product) * l.quantity)}
                       </strong>
@@ -291,7 +321,8 @@ export function ProductCatalog({
                 </p>
                 {unavailable && (
                   <p className={styles.error}>
-                    Quitá los productos que ya no están disponibles.
+                    Quitá los productos vendidos, no disponibles o con precio a
+                    consultar para continuar.
                   </p>
                 )}
               </form>
@@ -346,7 +377,7 @@ export function ProductCatalog({
               {selected.measurements && <p>Medidas: {selected.measurements}</p>}
               {selected.materials && <p>Materiales: {selected.materials}</p>}
               <FabricationVideo url={selected.video_url} name={selected.name} />
-              {inquiryUrls[selected.id] && (
+              {inquiryUrls[selected.id] && !selected.price_on_request && (
                 <p>
                   <a
                     href={inquiryUrls[selected.id]}
@@ -360,18 +391,38 @@ export function ProductCatalog({
               )}
               <div className={styles.buyRow}>
                 <span className={styles.price}>
-                  {formatMoney(unit(selected))}
+                  {selected.price_on_request
+                    ? "Precio a consultar"
+                    : formatMoney(unit(selected))}
                 </span>
-                <button
-                  className={styles.button}
-                  disabled={selected.sold || busy}
-                  onClick={() => {
-                    add(selected);
-                    setSelected(null);
-                  }}
-                >
-                  {selected.sold ? "Vendido" : "Agregar al carrito"}
-                </button>
+                {selected.price_on_request && !selected.sold ? (
+                  inquiryUrls[selected.id] ? (
+                    <a
+                      className={styles.button}
+                      href={inquiryUrls[selected.id]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Consultar precio de ${selected.name} por WhatsApp (abre otra pestaña)`}
+                    >
+                      Consultar precio ↗
+                    </a>
+                  ) : (
+                    <span className={styles.muted}>
+                      Consultas no disponibles
+                    </span>
+                  )
+                ) : (
+                  <button
+                    className={styles.button}
+                    disabled={selected.sold || busy}
+                    onClick={() => {
+                      add(selected);
+                      setSelected(null);
+                    }}
+                  >
+                    {selected.sold ? "Vendido" : "Agregar al carrito"}
+                  </button>
+                )}
               </div>
             </div>
           </>

@@ -162,3 +162,23 @@ test("sanitiza HTML ejecutable y esquemas peligrosos", () => {
   assert.ok(html.includes("<p>Hola</p>"));
   assert.ok(!/onclick|onerror|script|javascript|svg|onload/.test(html));
 });
+test("rechaza pedidos de precio a consultar aunque conserven un importe anterior", () => {
+  for (const priceMinor of [0, 50000])
+    assert.throws(
+      () =>
+        priceOrder(
+          [{ id, quantity: 1 }],
+          [
+            {
+              id,
+              name: "Pieza",
+              priceMinor,
+              published: true,
+              sold: false,
+              price_on_request: true,
+            },
+          ],
+        ),
+      /precio a consultar/,
+    );
+});

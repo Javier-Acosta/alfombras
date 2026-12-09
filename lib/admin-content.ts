@@ -28,8 +28,30 @@ export async function validateImage(file: File, limit = 5242880) {
   ))
     throw new Error("Usá una imagen PNG, JPEG o WebP válida.");
 }
-export async function editableForm(collection: string, source: FormData) {
+export async function editableForm(
+  collection: string,
+  source: FormData,
+  current: Record<string, unknown> = {},
+) {
   const out = new FormData();
+  const priceOnRequest =
+    collection === "products" &&
+    (source.has("price_on_request")
+      ? source.get("price_on_request") === "true"
+      : current.price_on_request === true);
+  if (collection === "products" && !priceOnRequest) {
+    const price = source.has("priceMinor")
+      ? source.get("priceMinor")
+      : current.priceMinor;
+    if (
+      !Number.isSafeInteger(Number(price)) ||
+      Number(price) < 1 ||
+      Number(price) > 100000000000
+    )
+      throw new Error(
+        "Ingresá un precio positivo o activá Precio a consultar.",
+      );
+  }
   for (const field of definitions[collection]) {
     if (field.type === "gallery") {
       const files = source.getAll("gallery+");
@@ -61,6 +83,14 @@ export async function editableForm(collection: string, source: FormData) {
       continue;
     }
     if (typeof value !== "string") throw new Error("Campo inválido.");
+    if (
+      field.name === "priceMinor" &&
+      priceOnRequest &&
+      (!value.trim() || Number(value) === 0)
+    ) {
+      out.set(field.name, "0");
+      continue;
+    }
     if (field.name === "slug" && value && !validCollectionSlug(value.trim()))
       throw new Error(
         "La dirección debe usar letras minúsculas, números y guiones, sin / ni espacios, y no puede coincidir con una sección del sitio.",

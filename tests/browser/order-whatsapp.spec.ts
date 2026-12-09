@@ -60,7 +60,7 @@ test("WhatsApp incorpora ficha y foto pública sin enviar mensajes ni exponer bo
     await expect(
       page
         .getByRole("dialog")
-        .getByRole("img", { name: product.name, exact: true }),
+        .getByRole("img", { name: `${product.name}, imagen 1`, exact: true }),
     ).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).not.toBeVisible();

@@ -147,6 +147,7 @@ export const definitions: Record<string, Field[]> = {
       type: "number",
       required: true,
     },
+    { name: "price_on_request", label: "Precio a consultar", type: "checkbox" },
     { name: "measurements", label: "Medidas", type: "text" },
     { name: "materials", label: "Materiales", type: "text" },
     { name: "collection", label: "Colección", type: "collection" },

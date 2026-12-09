@@ -17,6 +17,7 @@ export type Content = RecordModel & {
   video_url?: string;
 };
 export type Product = Content & {
+  price_on_request?: boolean;
   priceMinor: number;
   currency: string;
   sold: boolean;

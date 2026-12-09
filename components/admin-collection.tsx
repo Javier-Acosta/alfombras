@@ -387,7 +387,16 @@ function Editor({
               <input
                 type={f.type}
                 value={values[f.name]}
-                required={f.required}
+                required={
+                  f.required &&
+                  !(
+                    f.name === "priceMinor" &&
+                    values.price_on_request === "true"
+                  )
+                }
+                disabled={
+                  f.name === "priceMinor" && values.price_on_request === "true"
+                }
                 min={f.type === "number" ? 1 : undefined}
                 step={f.type === "number" ? 1 : undefined}
                 onChange={(e) => set(f.name, e.target.value)}

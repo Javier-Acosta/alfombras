@@ -46,6 +46,10 @@ Crear primero una colección y luego asociar alfombras. Una alfombra necesita no
 
 Marcar **Vendido** conserva la publicación como muestra y bloquea agregarla al carrito. Despublicar la retira de la tienda. No hay conteo de stock ni reserva automática. El filtro de colección muestra solo los productos de la colección seleccionada; el carrito conserva todos sus productos.
 
+En **Tienda**, activar **Precio a consultar** permite guardar sin importe. La tarjeta y la ficha muestran ese texto y un botón de consulta por WhatsApp con el enlace de la pieza, sin permitir agregarla al carrito. Desactivarlo requiere un precio positivo. Un producto vendido conserva el estado **Vendido**. Los carritos anteriores con piezas que pasan a consulta deben quitar esas piezas para continuar; los pedidos ya registrados conservan sus importes originales.
+
+Antes de publicar esta función en instancias existentes, ejecutar `node --env-file=.env.local scripts/setup-price-on-request.mjs URL_DE_POCKETBASE`. Guarda una copia local del esquema y agrega la opción sin cambiar los precios ni la modalidad de los registros actuales. Las instalaciones nuevas aplican la migración equivalente.
+
 ## Configuración y pedidos
 
 En Configuración se editan identidad, logo, colores institucionales, redes, dirección, horarios, enlace al mapa y WhatsApp comercial. El Home, la tienda y el resumen de pedido comparten logo, navegación, pie de página y colores configurados, con la misma tipografía institucional. Los filtros, productos y carrito mantienen su funcionamiento. No se heredan números, direcciones, cuentas ni contenido de otras aplicaciones.

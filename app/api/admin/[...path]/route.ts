@@ -109,7 +109,15 @@ async function handle(request: Request, ctx: Ctx) {
       (request.method === "POST" && !id) ||
       (request.method === "PATCH" && id)
     ) {
-      const data = await editableForm(name, await request.formData());
+      const currentProduct =
+        name === "products" && id
+          ? await pb.collection(name).getOne(id)
+          : undefined;
+      const data = await editableForm(
+        name,
+        await request.formData(),
+        currentProduct,
+      );
       if (name === "mosaic_tiles") {
         const current = id ? await pb.collection(name).getOne(id) : null;
         let target = normalizeMosaicLink(

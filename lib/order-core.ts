@@ -7,6 +7,7 @@ export type OrderLine = {
   subtotalMinor: number;
 };
 export type PricedProduct = {
+  price_on_request?: boolean;
   id: string;
   name: string;
   priceMinor: number;
@@ -41,6 +42,10 @@ export function priceOrder(lines: CartLine[], products: PricedProduct[]) {
     if (!p || !p.published || p.sold)
       throw new Error(
         `La alfombra ${p?.name || line.id} ya no está disponible. Revisá el carrito.`,
+      );
+    if (p.price_on_request)
+      throw new Error(
+        `La pieza ${p.name} tiene precio a consultar. Quitala del carrito y consultanos por WhatsApp.`,
       );
     if (!Number.isSafeInteger(p.priceMinor) || p.priceMinor <= 0)
       throw new Error("Uno de los productos tiene un precio inválido.");
