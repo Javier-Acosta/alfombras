@@ -71,10 +71,13 @@ export function ContentPreview({
       )}
       {record.priceMinor !== undefined && (
         <p>
-          {new Intl.NumberFormat("es-AR", {
-            style: "currency",
-            currency: "ARS",
-          }).format(Number(record.priceMinor) / 100)}
+          {record.price_on_request === true ||
+          record.price_on_request === "true"
+            ? "Precio a consultar"
+            : new Intl.NumberFormat("es-AR", {
+                style: "currency",
+                currency: "ARS",
+              }).format(Number(record.priceMinor) / 100)}
           {record.sold ? " · Vendido" : ""}
         </p>
       )}
