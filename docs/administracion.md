@@ -26,6 +26,14 @@ El superusuario se utiliza solo en servidor para los pedidos privados. El person
 - Imágenes PNG/JPEG/WebP de hasta 5 MB; el banner admite hasta 10 MB. El tamaño y contenido real del archivo se validan; un archivo rechazado no reemplaza al anterior.
 - Los textos enriquecidos admiten párrafos, énfasis, títulos, listas y enlaces HTTPS. No se admiten scripts, iframes, formularios ni atributos ejecutables.
 
+## Historia completa en PDF
+
+En **La fábrica y proceso artesanal**, editar **La fábrica** y cargar **Historia completa (PDF, hasta 10 MB)**. Es opcional: el texto breve y la foto permanecen en la página. Al guardar y publicar, los visitantes pueden abrir **Leer historia completa (PDF)** en otra pestaña o **Descargar PDF**. El archivo se puede reemplazar; **Quitar PDF actual** lo retira al guardar. Un archivo rechazado conserva el PDF anterior. Solo se admiten archivos PDF válidos, sin contraseña; no se publican adjuntos en Proceso artesanal.
+
+Preparación de instancias existentes: `node --env-file=.env.local scripts/setup-history-pdf.mjs URL_DE_POCKETBASE`. Agrega un campo opcional y guarda una copia local del esquema, sin modificar textos ni imágenes. Las instalaciones nuevas usan la migración correspondiente.
+
+Los textos largos de páginas institucionales y noticias usan Arial de 18 px, interlineado 1,75 y párrafos justificados, con separación de párrafos y guionado automático en español, como la referencia de Feria del Libro. Los títulos conservan alineación al inicio.
+
 ## Alfombras y colecciones
 
 En **Diseños** y **Tienda**, el campo opcional **Video de fabricación (YouTube, opcional)** permite pegar un enlace de video de YouTube. El sitio muestra **▶ Ver cómo se fabrica** debajo de la descripción y antes de la consulta por WhatsApp; abre YouTube en otra pestaña. Dejarlo vacío oculta el botón. Se aceptan enlaces de videos completos, cortos y Shorts; no se admiten enlaces de otros sitios.

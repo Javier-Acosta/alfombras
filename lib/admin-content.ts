@@ -3,6 +3,7 @@ import { validCollectionSlug } from "./collection-path";
 import { sanitizeRichText } from "./rich-text";
 import { defaultSettings, safeWebUrl, validWhatsapp } from "./settings-values";
 import { youtubeVideoUrl } from "./youtube";
+import { validateHistoryPdf } from "./pdf-upload";
 
 export async function validateImage(file: File, limit = 5242880) {
   if (file.size > limit)
@@ -71,6 +72,23 @@ export async function editableForm(
       continue;
     }
     const value = source.get(field.name);
+    if (field.type === "pdf") {
+      const remove = source.get("remove_history_pdf") === "true";
+      const upload = value instanceof File && value.size > 0;
+      if (
+        (remove || upload) &&
+        (source.get("key") || current.key) !== "factory"
+      )
+        throw new Error(
+          "El PDF de historia corresponde a la sección La fábrica.",
+        );
+      if (remove) out.set(field.name, "");
+      if (upload) {
+        await validateHistoryPdf(value);
+        out.set(field.name, value);
+      }
+      continue;
+    }
     if (value === null) continue;
     if (field.type === "file") {
       if (value instanceof File && value.size) {

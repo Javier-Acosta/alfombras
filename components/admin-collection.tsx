@@ -175,7 +175,9 @@ function Editor({
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       fields
-        .filter((f) => f.type !== "file" && f.type !== "gallery")
+        .filter(
+          (f) => f.type !== "file" && f.type !== "gallery" && f.type !== "pdf",
+        )
         .map((f) => [
           f.name,
           f.type === "date"
@@ -187,6 +189,8 @@ function Editor({
   const [published, setPublished] = useState(Boolean(record.published));
   const [priority, setPriority] = useState(Number(record.priority || 0));
   const [file, setFile] = useState<File | null>(null);
+  const [historyPdf, setHistoryPdf] = useState<File | null>(null);
+  const [removeHistoryPdf, setRemoveHistoryPdf] = useState(false);
   const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
   const [removed, setRemoved] = useState<string[]>([]);
   const existingGallery = Array.isArray(record.gallery)
@@ -224,6 +228,10 @@ function Editor({
       data.set("published", String(published));
       data.set("priority", String(priority));
       if (file) data.set("image", file);
+      if (values.key === "factory") {
+        if (historyPdf) data.set("history_pdf", historyPdf);
+        if (removeHistoryPdf) data.set("remove_history_pdf", "true");
+      }
       if (existingGallery.length - removed.length + galleryFiles.length > 10)
         throw new Error("La galería admite hasta 10 imágenes adicionales.");
       galleryFiles.forEach((f) => data.append("gallery+", f));
@@ -249,161 +257,209 @@ function Editor({
     <form className="content-form" onSubmit={save}>
       <h2>{record.id ? "Editar contenido" : "Nuevo contenido"}</h2>
       <fieldset className="editor-fields" disabled={busy}>
-        {fields.map((f) => (
-          <label
-            key={f.name}
-            className={f.type === "checkbox" ? "check" : undefined}
-          >
-            {f.type === "checkbox" && (
-              <input
-                type="checkbox"
-                checked={values[f.name] === "true"}
-                onChange={(e) => set(f.name, String(e.target.checked))}
-              />
-            )}
-            <span>{f.label}</span>
-            {f.type === "checkbox" ? null : f.type === "textarea" ? (
-              <>
-                <textarea
-                  value={values[f.name]}
-                  required={f.required}
-                  onChange={(e) => set(f.name, e.target.value)}
-                />
-                {f.name === "content" && (
-                  <small className="field-help">
-                    Párrafos separados por una línea en blanco o HTML básico (p,
-                    strong, em, listas, enlaces).
-                  </small>
-                )}
-              </>
-            ) : f.type === "gallery" ? (
-              <>
+        {fields
+          .filter((f) => f.type !== "pdf" || values.key === "factory")
+          .map((f) => (
+            <label
+              key={f.name}
+              className={f.type === "checkbox" ? "check" : undefined}
+            >
+              {f.type === "checkbox" && (
                 <input
-                  type="file"
-                  multiple
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(e) =>
-                    setGalleryFiles(Array.from(e.target.files || []))
-                  }
+                  type="checkbox"
+                  checked={values[f.name] === "true"}
+                  onChange={(e) => set(f.name, String(e.target.checked))}
                 />
-                <small>
-                  Seleccioná varias fotos a la vez. Se agregan a las fotos
-                  guardadas.
-                </small>
-                <span className="gallery-editor">
-                  {existingGallery.map((name) => (
-                    <span
-                      key={name}
-                      style={{
-                        display: "inline-flex",
-                        flexDirection: "column",
-                        margin: 8,
-                      }}
-                    >
-                      <img
-                        src={fileUrl(
-                          record.collectionId || "products",
-                          record.id,
-                          name,
-                        )}
-                        alt="Foto de la galería"
-                        width="100"
-                        height="90"
+              )}
+              <span>{f.label}</span>
+              {f.type === "checkbox" ? null : f.type === "textarea" ? (
+                <>
+                  <textarea
+                    value={values[f.name]}
+                    required={f.required}
+                    onChange={(e) => set(f.name, e.target.value)}
+                  />
+                  {f.name === "content" && (
+                    <small className="field-help">
+                      Párrafos separados por una línea en blanco o HTML básico
+                      (p, strong, em, listas, enlaces).
+                    </small>
+                  )}
+                </>
+              ) : f.type === "gallery" ? (
+                <>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) =>
+                      setGalleryFiles(Array.from(e.target.files || []))
+                    }
+                  />
+                  <small>
+                    Seleccioná varias fotos a la vez. Se agregan a las fotos
+                    guardadas.
+                  </small>
+                  <span className="gallery-editor">
+                    {existingGallery.map((name) => (
+                      <span
+                        key={name}
                         style={{
-                          objectFit: "contain",
-                          opacity: removed.includes(name) ? 0.35 : 1,
+                          display: "inline-flex",
+                          flexDirection: "column",
+                          margin: 8,
                         }}
-                      />
+                      >
+                        <img
+                          src={fileUrl(
+                            record.collectionId || "products",
+                            record.id,
+                            name,
+                          )}
+                          alt="Foto de la galería"
+                          width="100"
+                          height="90"
+                          style={{
+                            objectFit: "contain",
+                            opacity: removed.includes(name) ? 0.35 : 1,
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setRemoved((v) =>
+                              v.includes(name)
+                                ? v.filter((n) => n !== name)
+                                : [...v, name],
+                            )
+                          }
+                        >
+                          {removed.includes(name)
+                            ? "Conservar foto"
+                            : "Quitar foto"}
+                        </button>
+                      </span>
+                    ))}
+                  </span>
+                  {galleryFiles.length > 0 && (
+                    <small>
+                      {galleryFiles.length} fotos nuevas seleccionadas
+                    </small>
+                  )}
+                </>
+              ) : f.type === "pdf" ? (
+                <>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    onChange={(e) => {
+                      setHistoryPdf(e.target.files?.[0] || null);
+                      setRemoveHistoryPdf(false);
+                    }}
+                  />
+                  <small>
+                    Opcional. La historia breve seguirá visible; el PDF se podrá
+                    abrir o descargar.
+                  </small>
+                  {Boolean(record.history_pdf) && (
+                    <>
+                      <a
+                        href={fileUrl(
+                          record.collectionId || "institutional_pages",
+                          record.id,
+                          String(record.history_pdf),
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ver PDF actual ↗
+                      </a>
                       <button
                         type="button"
-                        onClick={() =>
-                          setRemoved((v) =>
-                            v.includes(name)
-                              ? v.filter((n) => n !== name)
-                              : [...v, name],
-                          )
-                        }
+                        onClick={() => {
+                          setRemoveHistoryPdf(!removeHistoryPdf);
+                          setHistoryPdf(null);
+                        }}
                       >
-                        {removed.includes(name)
-                          ? "Conservar foto"
-                          : "Quitar foto"}
+                        {removeHistoryPdf
+                          ? "Conservar PDF actual"
+                          : "Quitar PDF actual"}
                       </button>
-                    </span>
-                  ))}
-                </span>
-                {galleryFiles.length > 0 && (
-                  <small>
-                    {galleryFiles.length} fotos nuevas seleccionadas
-                  </small>
-                )}
-              </>
-            ) : f.type === "file" ? (
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                required={f.required && !record.image}
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
-            ) : f.type === "destination" ? (
-              <>
+                      {removeHistoryPdf && (
+                        <small>El PDF se quitará al guardar.</small>
+                      )}
+                    </>
+                  )}
+                </>
+              ) : f.type === "file" ? (
                 <input
-                  type="text"
-                  aria-label={f.label}
-                  placeholder="https://alfombras.catamarca.io/alfombras"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  required={f.required && !record.image}
+                  onChange={(e) => setFile(e.target.files?.[0] || null)}
+                />
+              ) : f.type === "destination" ? (
+                <>
+                  <input
+                    type="text"
+                    aria-label={f.label}
+                    placeholder="https://alfombras.catamarca.io/alfombras"
+                    required
+                    value={values[f.name]}
+                    onChange={(e) => set(f.name, e.target.value)}
+                  />
+                  <small>
+                    Pegá el enlace completo del sitio o una dirección corta,
+                    como /alfombras o /lados-de-cama. El destino debe estar
+                    publicado.
+                  </small>
+                </>
+              ) : f.type === "collection" ? (
+                <select
+                  required={f.required}
+                  value={values[f.name]}
+                  onChange={(e) => set(f.name, e.target.value)}
+                >
+                  <option value="">Sin colección</option>
+                  {collections.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                      {!c.published ? " (borrador)" : ""}
+                    </option>
+                  ))}
+                </select>
+              ) : f.type === "pagekey" ? (
+                <select
                   required
                   value={values[f.name]}
                   onChange={(e) => set(f.name, e.target.value)}
-                />
-                <small>
-                  Pegá el enlace completo del sitio o una dirección corta, como
-                  /alfombras o /lados-de-cama. El destino debe estar publicado.
-                </small>
-              </>
-            ) : f.type === "collection" ? (
-              <select
-                required={f.required}
-                value={values[f.name]}
-                onChange={(e) => set(f.name, e.target.value)}
-              >
-                <option value="">Sin colección</option>
-                {collections.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                    {!c.published ? " (borrador)" : ""}
-                  </option>
-                ))}
-              </select>
-            ) : f.type === "pagekey" ? (
-              <select
-                required
-                value={values[f.name]}
-                onChange={(e) => set(f.name, e.target.value)}
-              >
-                <option value="">Seleccionar</option>
-                <option value="factory">La fábrica</option>
-                <option value="process">Proceso artesanal</option>
-              </select>
-            ) : (
-              <input
-                type={f.type}
-                value={values[f.name]}
-                required={
-                  f.required &&
-                  !(
+                >
+                  <option value="">Seleccionar</option>
+                  <option value="factory">La fábrica</option>
+                  <option value="process">Proceso artesanal</option>
+                </select>
+              ) : (
+                <input
+                  type={f.type}
+                  value={values[f.name]}
+                  required={
+                    f.required &&
+                    !(
+                      f.name === "priceMinor" &&
+                      values.price_on_request === "true"
+                    )
+                  }
+                  disabled={
                     f.name === "priceMinor" &&
                     values.price_on_request === "true"
-                  )
-                }
-                disabled={
-                  f.name === "priceMinor" && values.price_on_request === "true"
-                }
-                min={f.type === "number" ? 1 : undefined}
-                step={f.type === "number" ? 1 : undefined}
-                onChange={(e) => set(f.name, e.target.value)}
-              />
-            )}
-          </label>
-        ))}
+                  }
+                  min={f.type === "number" ? 1 : undefined}
+                  step={f.type === "number" ? 1 : undefined}
+                  onChange={(e) => set(f.name, e.target.value)}
+                />
+              )}
+            </label>
+          ))}
         <label>
           Prioridad (mayor primero)
           <input

@@ -8,6 +8,7 @@ export type Field = {
     | "date"
     | "url"
     | "file"
+    | "pdf"
     | "gallery"
     | "destination"
     | "checkbox"
@@ -71,6 +72,11 @@ export const definitions: Record<string, Field[]> = {
     { name: "title", label: "Título", type: "text", required: true },
     { name: "content", label: "Contenido", type: "textarea", required: true },
     { name: "image", label: "Imagen (hasta 5 MB)", type: "file" },
+    {
+      name: "history_pdf",
+      label: "Historia completa (PDF, hasta 10 MB)",
+      type: "pdf",
+    },
   ],
   collections: [
     { name: "name", label: "Nombre", type: "text", required: true },

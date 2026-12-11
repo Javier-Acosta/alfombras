@@ -110,7 +110,7 @@ async function handle(request: Request, ctx: Ctx) {
       (request.method === "PATCH" && id)
     ) {
       const currentProduct =
-        name === "products" && id
+        (name === "products" || name === "institutional_pages") && id
           ? await pb.collection(name).getOne(id)
           : undefined;
       const data = await editableForm(

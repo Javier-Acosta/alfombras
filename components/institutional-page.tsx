@@ -31,6 +31,33 @@ export async function InstitutionalPage({
             className="news-body"
             dangerouslySetInnerHTML={{ __html: sanitizeRichText(item.content) }}
           />
+          {pageKey === "factory" && item.history_pdf && (
+            <section
+              className="history-document"
+              aria-labelledby="history-document-title"
+            >
+              <h2 id="history-document-title">Nuestra historia completa</h2>
+              <p>
+                Conocé más sobre los orígenes, las tejedoras y la trayectoria de
+                nuestra fábrica.
+              </p>
+              <div className="history-document-actions">
+                <a
+                  href={fileUrl(item.collectionId, item.id, item.history_pdf)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Leer historia completa (PDF) ↗
+                </a>
+                <a
+                  href={`${fileUrl(item.collectionId, item.id, item.history_pdf)}?download=1`}
+                  download
+                >
+                  Descargar PDF ↓
+                </a>
+              </div>
+            </section>
+          )}
         </>
       ) : (
         <p className="empty">

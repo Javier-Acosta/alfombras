@@ -727,7 +727,8 @@
     object-fit: contain;
     margin: 32px auto;
   }
-  .news-:scope {
+  .news-body {
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 18px;
     line-height: 1.75;
     overflow-wrap: anywhere;
@@ -779,7 +780,7 @@
   }
 
   .news-detail-summary,
-  .news-:scope {
+  .news-body {
     text-align: justify;
     hyphens: auto;
   }

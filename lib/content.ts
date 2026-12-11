@@ -15,6 +15,7 @@ export type Content = RecordModel & {
   key: string;
   slug?: string;
   video_url?: string;
+  history_pdf?: string;
 };
 export type Product = Content & {
   price_on_request?: boolean;
