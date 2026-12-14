@@ -44,8 +44,9 @@ export function AdminMosaic() {
         descripciones. La prioridad más alta aparece primero.
       </p>
       <p>
-        En Alfombras también se muestran las fotos enlazadas a esa colección o a
-        sus diseños. Para abrir un diseño concreto, usá el enlace de su página.
+        En Alfombras y Tapices también se muestran las fotos enlazadas a cada
+        colección o a sus diseños. Para abrir un diseño concreto, usá el enlace
+        de su página.
       </p>
       {error && (
         <p role="alert" className="form-error">
@@ -75,7 +76,7 @@ export function AdminMosaic() {
                   setConfig({ ...config, enabled: e.target.checked })
                 }
               />
-              Mostrar mosaico en Inicio y Alfombras
+              Mostrar mosaico en Inicio, Alfombras y Tapices
             </label>
             <button>{busy ? "Guardando…" : "Guardar mosaico"}</button>
           </fieldset>
@@ -89,6 +90,10 @@ export function AdminMosaic() {
         {" · "}
         <a href="/alfombras#mosaico-alfombras" target="_blank" rel="noreferrer">
           Ver mosaico en Alfombras ↗
+        </a>
+        {" · "}
+        <a href="/tapices#mosaico-tapices" target="_blank" rel="noreferrer">
+          Ver mosaico en Tapices ↗
         </a>
       </p>
     </>

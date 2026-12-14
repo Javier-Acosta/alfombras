@@ -40,17 +40,17 @@ En **Diseños** y **Tienda**, el campo opcional **Video o enlace (Instagram, You
 
 Para instancias existentes, ejecutar `node --env-file=.env.local scripts/setup-fabrication-video.mjs URL_DE_POCKETBASE` antes de publicar el código. Agrega el campo opcional `video_url` a Diseños y Tienda sin modificar los registros existentes. Las instalaciones nuevas lo incorporan con la migración correspondiente.
 
-### Tarjetas de diseños en Alfombras
+### Tarjetas de diseños en Alfombras y Tapices
 
-En **Diseños → + Nuevo**, crear una tarjeta por diseño (por ejemplo Inglesas o Persa), seleccionar la colección **Alfombras**, cargar una foto principal y completar la descripción. **Galería** permite agregar otras vistas y **Video de fabricación** es opcional. Guardar y publicar hace visible la tarjeta en `/alfombras`; al abrirla se muestra su propia página con galería grande, ampliación de fotos, video y consulta por WhatsApp. Los borradores no aparecen. Se conservan los diseños existentes y se pueden seguir creando desde el mismo panel. Las otras colecciones mantienen sus galerías actuales.
+En **Diseños → + Nuevo**, crear una tarjeta por diseño (por ejemplo Inglesas o Persa), seleccionar la colección **Alfombras** o **Tapices**, cargar una foto principal y completar la descripción. **Galería** permite agregar otras vistas y **Video o enlace** es opcional. Guardar y publicar hace visible la tarjeta en `/alfombras` o `/tapices`, según la colección elegida; al abrirla se muestra su propia página con galería grande, ampliación de fotos, video y consulta por WhatsApp. Los borradores no aparecen. Se conservan los diseños existentes y se pueden seguir creando desde el mismo panel. Las otras colecciones mantienen sus galerías actuales.
 
-### Mosaico en Inicio y Alfombras
+### Mosaico en Inicio, Alfombras y Tapices
 
 En **Mosaico → + Nuevo** se carga una foto propia (PNG, JPEG o WebP, hasta 5 MB) y se pega el **Enlace del diseño o colección**. Acepta enlaces completos del sitio publicado o de la vista local, y direcciones cortas como /alfombras o /lados-de-cama. Los enlaces antiguos por identificador de colección se convierten a su dirección actual. El destino debe estar publicado. El mosaico es independiente de Tienda y admite hasta nueve fotos publicadas. No se muestran títulos ni descripciones sobre las fotos. El título general de la sección sigue siendo configurable.
 
-Marcar **Publicar en el sitio** y guardar publica cada foto. La prioridad más alta aparece primero. Para sustituir una imagen cuando ya hay nueve, editar una existente o despublicar una antes de crear otra. En escritorio se muestran tres columnas y en celular dos. **Mostrar mosaico en Inicio y Alfombras** controla las dos vistas. Si el destino deja de estar publicado, su foto se oculta del mosaico público.
+Marcar **Publicar en el sitio** y guardar publica cada foto. La prioridad más alta aparece primero. Para sustituir una imagen cuando ya hay nueve, editar una existente o despublicar una antes de crear otra. En escritorio se muestran tres columnas y en celular dos. **Mostrar mosaico en Inicio, Alfombras y Tapices** controla las tres vistas. Si el destino deja de estar publicado, su foto se oculta del mosaico público.
 
-En `/alfombras`, el mosaico aparece debajo de las tarjetas y solo incluye fotos enlazadas a Alfombras o a un diseño publicado de esa colección. Un enlace a `/alfombras` lleva a la lista de diseños de la misma página; un enlace a `/disenos/ID` abre el diseño elegido. El mosaico de Inicio conserva todos sus destinos. Las imágenes y el título se administran una sola vez desde **Mosaico**; el panel ofrece enlaces para revisar ambas ubicaciones.
+En `/alfombras` y `/tapices`, el mosaico aparece debajo de las tarjetas y solo incluye fotos enlazadas a la colección correspondiente o a uno de sus diseños publicados. Un enlace a `/alfombras` lleva a la lista de diseños de la misma página; un enlace a `/disenos/ID` abre el diseño elegido. El mosaico de Inicio conserva todos sus destinos. Las imágenes y el título se administran una sola vez desde **Mosaico**; el panel ofrece enlaces para revisar ambas ubicaciones.
 
 Las fotos y sus destinos se guardan al guardar cada contenido; **Guardar mosaico** guarda el título general y la activación. **Ver mosaico en el Home** abre el resultado. Un diseño se abre en /disenos/ID y una colección en su dirección propia, por ejemplo /alfombras.
 

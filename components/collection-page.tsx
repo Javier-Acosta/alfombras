@@ -14,7 +14,7 @@ export async function CollectionPage({
     "designs",
     `collection = "${c.id}"`,
   );
-  const showDesignCards = c.slug === "alfombras";
+  const showDesignCards = ["alfombras", "tapices"].includes(c.slug || "");
   return (
     <article className={`news-detail ${styles.page}`}>
       <Link className="news-back" href="/colecciones">

@@ -77,9 +77,9 @@ export function AdminCollection({ collection }: { collection: string }) {
       {collection === "designs" && (
         <p>
           Creá un diseño por tarjeta, por ejemplo Inglesas o Persa. Seleccioná
-          la colección Alfombras, cargá su foto principal y agregá las otras
-          fotos en Galería. Al publicarlo aparecerá en Alfombras con su propia
-          página, video y consulta por WhatsApp.
+          la colección Alfombras o Tapices, cargá su foto principal y agregá las
+          otras fotos en Galería. Al publicarlo aparecerá en su colección con su
+          propia página, video y consulta por WhatsApp.
         </p>
       )}
       {collection === "collections" && (

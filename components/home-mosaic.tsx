@@ -66,7 +66,11 @@ export async function HomeMosaic({
       aria-labelledby={
         collection ? "collection-mosaic-title" : "home-mosaic-title"
       }
-      id={collection ? "mosaico-alfombras" : "piezas-destacadas"}
+      id={
+        collection
+          ? `mosaico-${collection.slug || collection.id}`
+          : "piezas-destacadas"
+      }
     >
       <div className={styles.heading}>
         <h2 id={collection ? "collection-mosaic-title" : "home-mosaic-title"}>
