@@ -73,6 +73,12 @@ export const definitions: Record<string, Field[]> = {
     { name: "content", label: "Contenido", type: "textarea", required: true },
     { name: "image", label: "Imagen (hasta 5 MB)", type: "file" },
     {
+      name: "gallery",
+      label:
+        "Fotos del carrusel de Historia (hasta 10 imágenes adicionales, 5 MB cada una)",
+      type: "gallery",
+    },
+    {
       name: "history_pdf",
       label: "Historia completa (PDF, hasta 10 MB)",
       type: "pdf",
@@ -101,7 +107,7 @@ export const definitions: Record<string, Field[]> = {
   designs: [
     {
       name: "video_url",
-      label: "Video de fabricación (YouTube, opcional)",
+      label: "Video o enlace (Instagram, YouTube u otro sitio, opcional)",
       type: "url",
     },
     { name: "name", label: "Nombre", type: "text", required: true },
@@ -132,7 +138,7 @@ export const definitions: Record<string, Field[]> = {
   products: [
     {
       name: "video_url",
-      label: "Video de fabricación (YouTube, opcional)",
+      label: "Video o enlace (Instagram, YouTube u otro sitio, opcional)",
       type: "url",
     },
     {

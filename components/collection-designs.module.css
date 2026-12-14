@@ -2,6 +2,77 @@
   max-width: 1400px;
   padding-inline: clamp(20px, 5vw, 80px);
 }
+.sectionTitle {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.15;
+  margin: 36px 0 24px;
+}
+.designCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.designCard {
+  min-width: 0;
+  background: var(--surface, #fff);
+  border: 1px solid color-mix(in srgb, var(--ink, #302019) 12%, transparent);
+}
+.designLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+}
+.designLink:focus-visible {
+  outline: 3px solid var(--accent, #a96738);
+  outline-offset: 4px;
+}
+.designLink img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+.designCopy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+.designCopy h3 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.designLink:hover h3 {
+  text-decoration: underline;
+}
+.designCopy p {
+  line-height: 1.65;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.designCopy span {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent, #a96738);
+}
+@media (max-width: 1100px) {
+  .designCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .designCards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
 .grid {
   display: grid;
   grid-template-columns: 1fr;

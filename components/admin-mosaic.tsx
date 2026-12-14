@@ -43,6 +43,10 @@ export function AdminMosaic() {
         colección o el diseño que elijas y se muestra sin títulos ni
         descripciones. La prioridad más alta aparece primero.
       </p>
+      <p>
+        En Alfombras también se muestran las fotos enlazadas a esa colección o a
+        sus diseños. Para abrir un diseño concreto, usá el enlace de su página.
+      </p>
       {error && (
         <p role="alert" className="form-error">
           {error}
@@ -71,7 +75,7 @@ export function AdminMosaic() {
                   setConfig({ ...config, enabled: e.target.checked })
                 }
               />
-              Mostrar mosaico en el Home
+              Mostrar mosaico en Inicio y Alfombras
             </label>
             <button>{busy ? "Guardando…" : "Guardar mosaico"}</button>
           </fieldset>
@@ -81,6 +85,10 @@ export function AdminMosaic() {
       <p>
         <a href="/#piezas-destacadas" target="_blank" rel="noreferrer">
           Ver mosaico en el Home ↗
+        </a>
+        {" · "}
+        <a href="/alfombras#mosaico-alfombras" target="_blank" rel="noreferrer">
+          Ver mosaico en Alfombras ↗
         </a>
       </p>
     </>

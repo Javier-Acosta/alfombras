@@ -1,4 +1,4 @@
-import { youtubeVideoUrl } from "@/lib/youtube";
+import { referenceLink } from "@/lib/reference-link";
 import styles from "./collection-designs.module.css";
 
 export function FabricationVideo({
@@ -8,17 +8,31 @@ export function FabricationVideo({
   url?: string;
   name: string;
 }) {
-  const href = youtubeVideoUrl(url);
-  if (!href) return null;
+  const link = referenceLink(url);
+  if (!link) return null;
+  const label =
+    link.kind === "youtube"
+      ? "Ver cómo se fabrica"
+      : link.kind === "instagram"
+        ? "Ver en Instagram"
+        : "Ver enlace";
+  const accessibleName =
+    link.kind === "youtube"
+      ? `Ver cómo se fabrica ${name} en YouTube`
+      : link.kind === "instagram"
+        ? `Ver ${name} en Instagram`
+        : `Ver enlace de ${name}`;
   return (
     <a
       className={styles.video}
-      href={href}
+      href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Ver cómo se fabrica ${name} en YouTube (abre otra pestaña)`}
+      aria-label={`${accessibleName} (abre otra pestaña)`}
     >
-      <span aria-hidden="true">▶ </span>Ver cómo se fabrica
+      {link.kind === "youtube" && <span aria-hidden="true">▶ </span>}
+      {label}
+      {link.kind !== "youtube" && " ↗"}
     </a>
   );
 }

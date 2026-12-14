@@ -181,7 +181,9 @@ async function handle(request: Request, ctx: Ctx) {
           collectionSlug(String(data.get("name") || "Colección")),
         );
       if (
-        (name === "products" || name === "designs") &&
+        (name === "products" ||
+          name === "designs" ||
+          name === "institutional_pages") &&
         (data.has("gallery+") || data.has("gallery-"))
       ) {
         const current = id ? await pb.collection(name).getOne(id) : null;

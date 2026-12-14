@@ -104,7 +104,7 @@ test("mosaico de nueve fotos independientes sin texto con destinos de colección
     });
     expect(foreign.status()).toBe(403);
     await page
-      .getByLabel("Mostrar mosaico en el Home", { exact: true })
+      .getByLabel("Mostrar mosaico en Inicio y Alfombras", { exact: true })
       .check();
     await page
       .getByRole("button", { name: "Guardar mosaico", exact: true })

@@ -9,6 +9,14 @@
   line-height: 1.04;
   letter-spacing: -0.055em;
 }
+.section.embedded {
+  padding: 0;
+  margin-top: 40px;
+}
+.embedded .heading h2 {
+  font-size: clamp(28px, 3.5vw, 46px);
+  line-height: 1.15;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

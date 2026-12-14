@@ -9,7 +9,9 @@ import {
 } from "@/lib/mosaic-values";
 import { MosaicGrid } from "./mosaic-grid";
 import styles from "./mosaic.module.css";
-export async function HomeMosaic() {
+export async function HomeMosaic({
+  collection,
+}: { collection?: Content } = {}) {
   let config: MosaicConfig;
   let items: MosaicItem[];
   try {
@@ -26,13 +28,32 @@ export async function HomeMosaic() {
       ...collections.map((c) => [collectionPath(c), c.name] as const),
       ...designs.map((d) => [`/disenos/${d.id}`, d.name] as const),
     ]);
+    const collectionTarget = collection
+      ? collectionPath(collection)
+      : undefined;
+    const collectionDesigns = new Set(
+      designs
+        .filter((d) => d.collection === collection?.id)
+        .map((d) => `/disenos/${d.id}`),
+    );
     items = tiles
-      .filter((t) => t.image && destinations.has(t.target))
+      .filter(
+        (t) =>
+          t.image &&
+          destinations.has(t.target) &&
+          (!collection ||
+            t.target === collectionTarget ||
+            collectionDesigns.has(t.target)),
+      )
       .slice(0, MOSAIC_LIMIT)
       .map((t) => ({
         id: t.id,
-        target: t.target,
-        label: destinations.get(t.target)!,
+        target:
+          collection && t.target === collectionTarget ? "#disenos" : t.target,
+        label:
+          collection && t.target === collectionTarget
+            ? `diseños de ${collection.name}`
+            : destinations.get(t.target)!,
         imageUrl: fileUrl(t.collectionId, t.id, t.image)!,
       }));
   } catch {
@@ -41,12 +62,16 @@ export async function HomeMosaic() {
   if (!items.length) return null;
   return (
     <section
-      className={styles.section}
-      aria-labelledby="home-mosaic-title"
-      id="piezas-destacadas"
+      className={`${styles.section} ${collection ? styles.embedded : ""}`}
+      aria-labelledby={
+        collection ? "collection-mosaic-title" : "home-mosaic-title"
+      }
+      id={collection ? "mosaico-alfombras" : "piezas-destacadas"}
     >
       <div className={styles.heading}>
-        <h2 id="home-mosaic-title">{config.title}</h2>
+        <h2 id={collection ? "collection-mosaic-title" : "home-mosaic-title"}>
+          {config.title}
+        </h2>
       </div>
       <MosaicGrid items={items} />
     </section>

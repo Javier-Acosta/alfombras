@@ -1,5 +1,6 @@
 import { published, fileUrl } from "@/lib/content";
 import { sanitizeRichText } from "@/lib/rich-text";
+import { HistoryCarousel } from "./history-carousel";
 export async function InstitutionalPage({
   pageKey,
   title,
@@ -20,12 +21,21 @@ export async function InstitutionalPage({
       <h1>{item?.title || title}</h1>
       {item ? (
         <>
-          {item.image && (
-            <img
-              className="news-detail-image"
-              src={fileUrl(item.collectionId, item.id, item.image)}
-              alt={item.title}
+          {pageKey === "factory" && (item.image || item.gallery?.length) ? (
+            <HistoryCarousel
+              title={item.title}
+              photos={[item.image, ...(item.gallery || [])]
+                .filter(Boolean)
+                .map((name) => fileUrl(item.collectionId, item.id, name)!)}
             />
+          ) : (
+            item.image && (
+              <img
+                className="news-detail-image"
+                src={fileUrl(item.collectionId, item.id, item.image)}
+                alt={item.title}
+              />
+            )
           )}
           <div
             className="news-body"

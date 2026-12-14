@@ -66,7 +66,7 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
     await row.getByRole("button", { name: "Editar", exact: true }).click();
     await expect(page.getByLabel(/Precio/)).toHaveCount(0);
     await page
-      .getByLabel("Video de fabricación (YouTube, opcional)")
+      .getByLabel("Video o enlace (Instagram, YouTube u otro sitio, opcional)")
       .fill("https://youtu.be/zsnuCkecK0Y?si=prueba");
     await page.locator('input[type="file"][multiple]').setInputFiles([
       { name: "vista1.png", mimeType: "image/png", buffer: photo },
@@ -168,14 +168,16 @@ test("colección muestra sus diseños y permite administrar varias fotos", async
       `/api/admin/designs/${ids[0]}`,
       {
         headers: { origin: "http://localhost:3217" },
-        multipart: { video_url: "https://example.com/video" },
+        multipart: { video_url: "javascript:alert(1)" },
       },
     );
     expect(rejectedVideo.status()).toBe(400);
     expect((await pb.collection("designs").getOne(ids[0])).video_url).toBe(
       "https://www.youtube.com/watch?v=zsnuCkecK0Y",
     );
-    await page.getByLabel("Video de fabricación (YouTube, opcional)").fill("");
+    await page
+      .getByLabel("Video o enlace (Instagram, YouTube u otro sitio, opcional)")
+      .fill("");
     await page
       .getByRole("button", { name: "Quitar foto", exact: true })
       .first()

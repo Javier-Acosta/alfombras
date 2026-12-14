@@ -74,6 +74,14 @@ export function AdminCollection({ collection }: { collection: string }) {
         </button>
       </div>
       <p>Guardá como borrador para revisar antes de publicar.</p>
+      {collection === "designs" && (
+        <p>
+          Creá un diseño por tarjeta, por ejemplo Inglesas o Persa. Seleccioná
+          la colección Alfombras, cargá su foto principal y agregá las otras
+          fotos en Galería. Al publicarlo aparecerá en Alfombras con su propia
+          página, video y consulta por WhatsApp.
+        </p>
+      )}
       {collection === "collections" && (
         <p>
           Los diseños se cargan en Diseños: asigná cada diseño a su colección y

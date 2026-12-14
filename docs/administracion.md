@@ -36,15 +36,21 @@ Los textos largos de páginas institucionales y noticias usan Arial de 18 px, in
 
 ## Alfombras y colecciones
 
-En **Diseños** y **Tienda**, el campo opcional **Video de fabricación (YouTube, opcional)** permite pegar un enlace de video de YouTube. El sitio muestra **▶ Ver cómo se fabrica** debajo de la descripción y antes de la consulta por WhatsApp; abre YouTube en otra pestaña. Dejarlo vacío oculta el botón. Se aceptan enlaces de videos completos, cortos y Shorts; no se admiten enlaces de otros sitios.
+En **Diseños** y **Tienda**, el campo opcional **Video o enlace (Instagram, YouTube u otro sitio, opcional)** acepta enlaces HTTPS de Instagram, YouTube y otros sitios. Debajo de la descripción aparece **Ver en Instagram**, **▶ Ver cómo se fabrica** para videos de YouTube o **Ver enlace** para otros destinos. Se abren en otra pestaña; dejar el campo vacío oculta el botón. Los videos anteriores de YouTube se conservan. El campo se guarda como `video_url`, sin migrar ni duplicar los enlaces existentes.
 
 Para instancias existentes, ejecutar `node --env-file=.env.local scripts/setup-fabrication-video.mjs URL_DE_POCKETBASE` antes de publicar el código. Agrega el campo opcional `video_url` a Diseños y Tienda sin modificar los registros existentes. Las instalaciones nuevas lo incorporan con la migración correspondiente.
 
-### Mosaico del Home
+### Tarjetas de diseños en Alfombras
+
+En **Diseños → + Nuevo**, crear una tarjeta por diseño (por ejemplo Inglesas o Persa), seleccionar la colección **Alfombras**, cargar una foto principal y completar la descripción. **Galería** permite agregar otras vistas y **Video de fabricación** es opcional. Guardar y publicar hace visible la tarjeta en `/alfombras`; al abrirla se muestra su propia página con galería grande, ampliación de fotos, video y consulta por WhatsApp. Los borradores no aparecen. Se conservan los diseños existentes y se pueden seguir creando desde el mismo panel. Las otras colecciones mantienen sus galerías actuales.
+
+### Mosaico en Inicio y Alfombras
 
 En **Mosaico → + Nuevo** se carga una foto propia (PNG, JPEG o WebP, hasta 5 MB) y se pega el **Enlace del diseño o colección**. Acepta enlaces completos del sitio publicado o de la vista local, y direcciones cortas como /alfombras o /lados-de-cama. Los enlaces antiguos por identificador de colección se convierten a su dirección actual. El destino debe estar publicado. El mosaico es independiente de Tienda y admite hasta nueve fotos publicadas. No se muestran títulos ni descripciones sobre las fotos. El título general de la sección sigue siendo configurable.
 
-Marcar **Publicar en el sitio** y guardar publica cada foto. La prioridad más alta aparece primero. Para sustituir una imagen cuando ya hay nueve, editar una existente o despublicar una antes de crear otra. En escritorio se muestran tres columnas y en celular dos. El mosaico sigue arriba de las colecciones; **Mostrar mosaico en el Home** controla toda la sección. Si el destino deja de estar publicado, su foto se oculta del mosaico público.
+Marcar **Publicar en el sitio** y guardar publica cada foto. La prioridad más alta aparece primero. Para sustituir una imagen cuando ya hay nueve, editar una existente o despublicar una antes de crear otra. En escritorio se muestran tres columnas y en celular dos. **Mostrar mosaico en Inicio y Alfombras** controla las dos vistas. Si el destino deja de estar publicado, su foto se oculta del mosaico público.
+
+En `/alfombras`, el mosaico aparece debajo de las tarjetas y solo incluye fotos enlazadas a Alfombras o a un diseño publicado de esa colección. Un enlace a `/alfombras` lleva a la lista de diseños de la misma página; un enlace a `/disenos/ID` abre el diseño elegido. El mosaico de Inicio conserva todos sus destinos. Las imágenes y el título se administran una sola vez desde **Mosaico**; el panel ofrece enlaces para revisar ambas ubicaciones.
 
 Las fotos y sus destinos se guardan al guardar cada contenido; **Guardar mosaico** guarda el título general y la activación. **Ver mosaico en el Home** abre el resultado. Un diseño se abre en /disenos/ID y una colección en su dirección propia, por ejemplo /alfombras.
 
@@ -86,9 +92,12 @@ En **Ventas confirmadas**, **Imprimir ventas confirmadas** descarga un informe P
 
 El carrito se conserva en el mismo navegador. Productos despublicados se señalan como no disponibles y deben quitarse para continuar. Un catálogo vacío muestra “Todavía no hay productos publicados”; una caída de conexión muestra “No pudimos cargar el catálogo”.
 
-
 En Colecciones se administran la foto, título, descripción y dirección de cada página. Por ejemplo, la dirección alfombras abre /alfombras; usar minúsculas, números y guiones, sin barra inicial. Las tarjetas del Home solo muestran foto y título y abren esa página. Los enlaces antiguos por identificador redirigen a la dirección configurada.
 
 En Diseños se cargan piezas independientes de Tienda, sin precio: nombre, descripción, colección, foto principal y hasta diez fotos adicionales (PNG, JPEG o WebP, 5 MB por foto). Publicar el diseño y su colección para que aparezcan en la página correspondiente. Los productos de Tienda se conservan por separado y no se copian automáticamente. Las fotos se pueden recorrer desde cada tarjeta del diseño.
 
 Para preparar una instancia externa, ejecutar node --env-file=.env.local scripts/setup-collection-pages.mjs URL_DE_POCKETBASE. Agrega Diseños y las direcciones, conserva las direcciones existentes y asigna direcciones a las colecciones antiguas.
+
+## Carrusel de Historia
+
+En **La fábrica y proceso artesanal**, editá **La Fábrica**. La imagen principal aparece primero y el campo **Fotos del carrusel de Historia** permite agregar hasta 10 fotos. Podés quitar fotos existentes y agregar nuevas. El carrusel avanza de izquierda a derecha cada cinco segundos y permite pausar o cambiar de foto. Respeta la preferencia de movimiento reducido del dispositivo. El texto y el PDF se administran como antes.
