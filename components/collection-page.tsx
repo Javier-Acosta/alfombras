@@ -33,17 +33,26 @@ export async function CollectionPage({
               {products.map((p) => (
                 <article className={styles.designCard} key={p.id}>
                   <Link className={styles.designLink} href={`/disenos/${p.id}`}>
-                    {p.image && (
-                      <img
-                        src={fileUrl(p.collectionId, p.id, p.image)}
-                        alt=""
-                        loading="lazy"
-                      />
-                    )}
+                    <div className={styles.designVisual}>
+                      {p.image && (
+                        <img
+                          src={fileUrl(p.collectionId, p.id, p.image)}
+                          alt=""
+                          loading="lazy"
+                        />
+                      )}
+                      <span className={styles.photoCount}>
+                        {1 + (p.gallery?.length || 0)}{" "}
+                        {p.gallery?.length ? "fotos" : "foto"}
+                      </span>
+                    </div>
                     <div className={styles.designCopy}>
+                      <span className={styles.designCategory}>{c.name}</span>
                       <h3>{p.name}</h3>
                       <p>{p.description}</p>
-                      <span>Ver diseño ↗</span>
+                      <span className={styles.designAction}>
+                        Explorar diseño <span aria-hidden="true">↗</span>
+                      </span>
                     </div>
                   </Link>
                 </article>
