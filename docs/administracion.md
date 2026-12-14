@@ -100,4 +100,4 @@ Para preparar una instancia externa, ejecutar node --env-file=.env.local scripts
 
 ## Carrusel de Historia
 
-En **La fábrica y proceso artesanal**, editá **La Fábrica**. La imagen principal aparece primero y el campo **Fotos del carrusel de Historia** permite agregar hasta 10 fotos. Podés quitar fotos existentes y agregar nuevas. El carrusel avanza de izquierda a derecha cada cinco segundos y permite pausar o cambiar de foto. Respeta la preferencia de movimiento reducido del dispositivo. El texto y el PDF se administran como antes.
+En **La fábrica y proceso artesanal**, editá **La Fábrica**. La imagen principal aparece primero y el campo **Fotos del carrusel de Historia** permite agregar hasta 10 fotos. Podés quitar fotos existentes y agregar nuevas. El carrusel se ubica debajo del PDF y avanza de izquierda a derecha cada cinco segundos. Las flechas y los indicadores permiten elegir una foto; al hacerlo se detiene el avance automático. También se pausa al pasar el cursor o enfocar los controles. Respeta la preferencia de movimiento reducido del dispositivo. El texto y el PDF se administran como antes.

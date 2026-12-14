@@ -1,53 +1,135 @@
 .carousel {
-  margin: 28px 0;
+  margin: 40px 0 16px;
 }
 .viewport {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: #e8dfd5;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px #301b1314;
+  isolation: isolate;
 }
 .slide {
   position: absolute;
   inset: 0;
   visibility: hidden;
-  transform: translateX(-100%);
-  transition:
-    transform 0.8s ease,
-    visibility 0.8s;
 }
 .active {
   visibility: visible;
-  transform: translateX(0);
-  z-index: 1;
+  animation: arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes arrive {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 .slide img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.controls {
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #fffdf4e6;
+  color: #301b13;
+  box-shadow: 0 4px 16px #0002;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font-size: 22px;
+  transition: background 0.2s;
+}
+.arrow:hover {
+  background: #fff;
+}
+.previous {
+  left: 16px;
+}
+.next {
+  right: 16px;
+}
+.counter {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #301b13b3;
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(8px);
+}
+.dots {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 2px;
   margin-top: 12px;
   flex-wrap: wrap;
 }
-.controls button {
-  border: 1px solid currentColor;
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: inherit;
-  padding: 8px 12px;
   cursor: pointer;
-  border-radius: 4px;
 }
-.controls button:focus-visible {
-  outline: 2px solid currentColor;
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 10px;
+  background: #301b1340;
+  transition:
+    width 0.2s,
+    background 0.2s;
+}
+.dots button[aria-current] span {
+  width: 24px;
+  background: #a36532;
+}
+.carousel button:focus-visible {
+  outline: 2px solid #a36532;
   outline-offset: 3px;
 }
+@media (max-width: 600px) {
+  .viewport {
+    border-radius: 12px;
+  }
+  .previous {
+    left: 10px;
+  }
+  .next {
+    right: 10px;
+  }
+  .arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .slide {
+  .active {
+    animation: none;
+  }
+  .dots span,
+  .arrow {
     transition: none;
   }
 }

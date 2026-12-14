@@ -21,21 +21,12 @@ export async function InstitutionalPage({
       <h1>{item?.title || title}</h1>
       {item ? (
         <>
-          {pageKey === "factory" && (item.image || item.gallery?.length) ? (
-            <HistoryCarousel
-              title={item.title}
-              photos={[item.image, ...(item.gallery || [])]
-                .filter(Boolean)
-                .map((name) => fileUrl(item.collectionId, item.id, name)!)}
+          {pageKey !== "factory" && item.image && (
+            <img
+              className="news-detail-image"
+              src={fileUrl(item.collectionId, item.id, item.image)}
+              alt={item.title}
             />
-          ) : (
-            item.image && (
-              <img
-                className="news-detail-image"
-                src={fileUrl(item.collectionId, item.id, item.image)}
-                alt={item.title}
-              />
-            )
           )}
           <div
             className="news-body"
@@ -67,6 +58,14 @@ export async function InstitutionalPage({
                 </a>
               </div>
             </section>
+          )}
+          {pageKey === "factory" && (item.image || item.gallery?.length) && (
+            <HistoryCarousel
+              title={item.title}
+              photos={[item.image, ...(item.gallery || [])]
+                .filter(Boolean)
+                .map((name) => fileUrl(item.collectionId, item.id, name)!)}
+            />
           )}
         </>
       ) : (

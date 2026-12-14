@@ -1,8 +1,6 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import styles from "./history-carousel.module.css";
-
 export function HistoryCarousel({
   photos,
   title,
@@ -11,11 +9,17 @@ export function HistoryCarousel({
   title: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [interacted, setInteracted] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const select = (next: number) => {
+    setInteracted(true);
+    setIndex((next + photos.length) % photos.length);
+  };
   useEffect(() => {
     if (
-      !playing ||
+      interacted ||
+      focused ||
       hovered ||
       photos.length < 2 ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -26,7 +30,7 @@ export function HistoryCarousel({
       5000,
     );
     return () => window.clearInterval(timer);
-  }, [playing, hovered, photos.length]);
+  }, [interacted, focused, hovered, photos.length]);
   return (
     <section
       className={styles.carousel}
@@ -34,9 +38,9 @@ export function HistoryCarousel({
       aria-roledescription="carrusel"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setHovered(true)}
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
     >
       <div className={styles.viewport}>
@@ -53,31 +57,43 @@ export function HistoryCarousel({
             />
           </div>
         ))}
+        {photos.length > 1 && (
+          <>
+            <button
+              className={`${styles.arrow} ${styles.previous}`}
+              type="button"
+              onClick={() => select(index - 1)}
+              aria-label="Foto anterior"
+            >
+              ←
+            </button>
+            <button
+              className={`${styles.arrow} ${styles.next}`}
+              type="button"
+              onClick={() => select(index + 1)}
+              aria-label="Foto siguiente"
+            >
+              →
+            </button>
+            <span className={styles.counter}>
+              {index + 1} / {photos.length}
+            </span>
+          </>
+        )}
       </div>
       {photos.length > 1 && (
-        <div className={styles.controls}>
-          <button
-            type="button"
-            onClick={() =>
-              setIndex((i) => (i - 1 + photos.length) % photos.length)
-            }
-            aria-label="Foto anterior"
-          >
-            ←
-          </button>
-          <span>
-            {index + 1} / {photos.length}
-          </span>
-          <button
-            type="button"
-            onClick={() => setIndex((i) => (i + 1) % photos.length)}
-            aria-label="Foto siguiente"
-          >
-            →
-          </button>
-          <button type="button" onClick={() => setPlaying((p) => !p)}>
-            {playing ? "Pausar carrusel" : "Reanudar carrusel"}
-          </button>
+        <div className={styles.dots} aria-label="Elegir fotografía">
+          {photos.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`Ir a foto ${i + 1}`}
+              aria-current={i === index ? "true" : undefined}
+              onClick={() => select(i)}
+            >
+              <span />
+            </button>
+          ))}
         </div>
       )}
     </section>
